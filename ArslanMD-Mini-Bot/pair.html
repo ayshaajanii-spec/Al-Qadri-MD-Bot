@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 𝗔𝗹 𝗤𝗮𝗱𝗿𝗶 𝗠𝗗 👑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================
+   AL QADRI MD — CRIMSON DARK EDITION (UI POLISH)
+   ========================================== */
+
+*, *::before, *::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --bg-dark: #000000;
+    --card-bg: #0a0a0c;
+    --crimson: #ff1a3c;
+    --crimson-glow: rgba(255, 26, 60, 0.4);
+    --crimson-dim: rgba(255, 26, 60, 0.15);
+    --text-muted: #6b6b75;
+    --text-white: #ffffff;
+}
+
+/* ---------- PAGE ---------- */
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:26px 16px;
+    font-family:'Poppins',system-ui,-apple-system,sans-serif;
+    background:var(--bg-dark);
+    color:var(--text-white);
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* Deep Red Ambient Glow in Background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 26, 60, 0.15) 0%, rgba(0,0,0,0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---------- CARD ---------- */
+.card{
+    position:relative;
+    z-index:1;
+    width:min(100%,420px);
+    padding:38px 24px 28px;
+    text-align:center;
+    border-radius:24px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 26, 60, 0.3);
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.9),
+        0 0 30px rgba(255, 26, 60, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+    animation: cardPulse 4s ease-in-out infinite;
+}
+
+/* Top Red Line Highlight */
+.card::before{
+    content:"";
+    position:absolute;
+    top:-1px;
+    left:10%;
+    width:80%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,var(--crimson),transparent);
+    border-radius:50%;
+    filter: blur(1px);
+    opacity: 0.8;
+}
+
+@keyframes cardPulse {
+    0%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 30px rgba(255, 26, 60, 0.08); }
+    50% { box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 50px rgba(255, 26, 60, 0.15); }
+}
+
+/* ---------- TITLES ---------- */
+h1{
+    font-size:clamp(1.3rem,5.5vw,1.6rem);
+    font-weight:700;
+    line-height:1.28;
+    letter-spacing:.5px;
+    color: var(--text-white);
+    text-shadow: 0 0 15px var(--crimson-glow);
+}
+
+h1:nth-of-type(2){
+    font-size:clamp(.95rem,4vw,1.1rem);
+    font-weight:600;
+    letter-spacing:6px;
+    margin-top:8px;
+    margin-bottom:24px;
+    color: var(--crimson);
+    text-shadow: 0 0 10px var(--crimson-glow);
+}
+
+/* ---------- STATUS TEXT ---------- */
+.status{
+    font-size:.7rem;
+    font-weight:500;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    line-height:1.6;
+    color: var(--text-muted);
+}
+
+p.status:first-of-type{
+    margin-bottom:16px;
+    color: #a0a0aa;
+}
+
+p.status:not(:first-of-type){
+    font-size:.6rem;
+    letter-spacing:1.5px;
+    margin-top:12px;
+    color: #4a4a55;
+}
+
+/* ---------- INPUT & BUTTON CONTAINERS ---------- */
+.rgb-container{
+    position:relative;
+    width:100%;
+    max-width:322px;
+    margin:0 auto 16px;
+    padding:1px;
+    border-radius:14px;
+    background: rgba(255, 26, 60, 0.2); /* Subtle red border */
+    transition: all 0.3s ease;
+}
+
+/* Override specific animations from previous code */
+.move-right, .move-left {
+    animation: none; /* Stop the scrolling rainbow */
+}
+
+/* Focus glow for input */
+.rgb-container:focus-within{
+    background: var(--crimson);
+    box-shadow: 0 0 20px var(--crimson-dim);
+}
+
+/* Hover for button */
+.rgb-container:has(> button):hover{
+    background: var(--crimson);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px var(--crimson-dim), 0 0 20px var(--crimson-glow);
+}
+.rgb-container:has(> button):active{
+    transform:translateY(0) scale(.98);
+}
+
+/* ---------- INNER BLACK BOX ---------- */
+.inner-box{
+    display:block;
+    width:100%;
+    background: #050505;
+    color:var(--text-white);
+    border:none;
+    outline:none;
+    border-radius:13px;
+    padding:16px;
+    font-family:'Poppins',sans-serif;
+    font-size:1rem;
+    font-weight:500;
+    text-align:center;
+    letter-spacing:.5px;
+    transition: background 0.3s ease;
+}
+
+.rgb-container:focus-within .inner-box {
+    background: #0a0a0c;
+}
+
+.inner-box::placeholder{
+    color:#33333a;
+    font-weight:400;
+    letter-spacing:1px;
+}
+
+/* ---------- BUTTON ---------- */
+button.inner-box{
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    padding:16px;
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color: var(--text-white);
+    background: #0a0002; /* Very dark red tint */
+}
+
+button.inner-box:hover{
+    background: #140005;
+    letter-spacing:3px;
+}
+
+/* Button Light Sweep */
+button.inner-box::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-130%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255, 26, 60, 0.2),transparent);
+    transform:skewX(-18deg);
+    transition:left .65s ease;
+    pointer-events:none;
+}
+button.inner-box:hover::after{
+    left:135%;
+}
+
+/* ---------- RESULT BOX ---------- */
+#borderBox{
+    margin-top:8px;
+    margin-bottom:8px;
+    background: var(--crimson);
+    box-shadow: 0 0 15px var(--crimson-dim);
+    animation: resultPulse 2s ease-in-out infinite;
+}
+
+@keyframes resultPulse{
+    0%,100%{ box-shadow: 0 0 10px var(--crimson-dim); }
+    50%    { box-shadow: 0 0 25px var(--crimson-glow); }
+}
+
+#codeBox{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:60px;
+    padding:14px 16px;
+    font-size:1.1rem;
+    font-weight:700;
+    letter-spacing:4px;
+    line-height:1.45;
+    word-break:break-word;
+    user-select:all;
+    background: #000;
+    color: var(--crimson); /* Code in red */
+    text-shadow: 0 0 10px var(--crimson-dim);
+    transition:color .25s ease, letter-spacing .25s ease;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:380px){
+    .card{ padding:30px 18px 22px; border-radius:20px; }
+    .inner-box{ padding:14px; font-size:.95rem; }
+    button.inner-box{ font-size:.8rem; letter-spacing:2px; }
+    h1:nth-of-type(2){ letter-spacing:5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1 class="rgb-text">👑 𝗔𝗹 𝗤𝗮𝗱𝗿𝗶 𝗠𝗗🇦🇫</h1>
+<h1 class="rgb-text">PAIR CODE</h1>
+
+<p class="status rgb-text">TYPE YOUR WHATSAPP NUMBER</p>
+
+<div class="rgb-container move-right">
+    <input type="text" id="number" class="inner-box" placeholder="923237045919">
+</div>
+
+<div class="rgb-container move-left">     
+    <button class="inner-box" onclick="getCode()">GET PAIR CODE</button> 
+</div> 
+
+<div class="rgb-container move-right" id="borderBox" style="display:none;">
+    <div class="inner-box" id="codeBox">----</div>
+</div>
+
+<p class="status rgb-text">WHATSAPP BOT</p>
+<p class="status rgb-text">MADE BY 𝗔𝗹-𝗤𝗮𝗱𝗿𝗶-𝗠𝗗</p>
+<p class="status rgb-text">𝗔𝗹-𝗤𝗮𝗱𝗿𝗶-𝗠𝗗 MINI BOT EDITION 2026</p>
+   
+</div>
+
+<script>
+  async function getCode() {
+    const num = document.getElementById("number").value.replace(/[^0-9]/g, '');
+    const codeBox = document.getElementById("codeBox");
+    const borderBox = document.getElementById("borderBox");
+
+    // Agar number khali hai
+    if (!num) {
+        borderBox.style.display = "block"; // Box show karo
+        codeBox.style.letterSpacing = "normal"; // Error ke liye spacing normal
+        codeBox.style.color = "#ff4d4d"; // Error color Red
+        codeBox.innerText = "APNA WHATSAPP NUMBER LIKHE";
+        return;
+    }
+
+    // Loading State
+    borderBox.style.display = "block";
+    codeBox.style.letterSpacing = "normal";
+    codeBox.style.color = "#fff"; 
+    codeBox.innerText = "CONNECTING.....";
+
+    try {
+        const res = await fetch(`/code?number=${num}`);
+        const data = await res.json();
+        
+        if (data.code) {
+            codeBox.style.letterSpacing = "4px"; // Code ke liye spacing wapis
+            codeBox.style.color = "#fff"; 
+            codeBox.innerText = data.code;
+        } else {
+            codeBox.style.color = "#ff4d4d";
+            codeBox.innerText = "SERVER FULL";
+        }
+    } catch (e) {
+        codeBox.style.color = "#ff4d4d";
+        codeBox.innerText = "SERVER IS FULL";
+    }
+}
+
+function copyCode(code) {
+    navigator.clipboard.writeText(code);
+    const display = document.querySelector('.code-display');
+    const originalText = display.innerText;
+
+    display.innerText = "COPIED";
+    display.style.borderColor = "var(--success)";
+    display.style.color = "var(--success)";
+
+    setTimeout(() => {
+        display.innerText = originalText;
+        display.style.borderColor = "var(--soft)";
+        display.style.color = "var(--soft)";
+    }, 1500);
+}
+
+// Optional: Simple placeholder sound function
+function playSound(type) {
+    // You can add real sounds here later if you want
+}
+</script>
+
+</body>
+</html>
